@@ -1,10 +1,10 @@
 
 CXX           = g++
-CXXFLAGS      = -Wall -fPIC -O3
+CXXFLAGS      = -Wall -fPIC -O3 -std=c++17 $(shell gsl-config --cflags)
 LD            = g++
 LDFLAGS       = -O3
 
-LIBS          = $(SYSLIBS) -lgsl -lgslcblas
+LIBS          = $(SYSLIBS) $(shell gsl-config --libs)
 
 vpath %.cpp src
 objdir     = obj

@@ -28,6 +28,10 @@ double TransportCoeff::zetaS(double e, double T, double s, double P)
  double B_norm2=0.13;
  double B1=0.01;
  double B2=0.12;
+ // Parameters for the parametrization of zeta/s found in arXiv:2605.29383
+ double zetaS_max=0.16;
+ double zetaS_T0=0.16;
+ double zetaS_width=0.19;
 
  if(zetaSparam==0)
     return zetaS0 * (1. / 3. - eos->cs2(e)) / (exp((0.16 - T) / 0.001) + 1.);
@@ -62,6 +66,8 @@ double TransportCoeff::zetaS(double e, double T, double s, double P)
       return ((e+P)/(s*T))*zetaS0 * exp(pow(zetaSScaleBeta*(pow(e,0.25)-pow(zetaSPeakEpsilon,0.25)),2) / 2.0*pow(zetaSSigmaMinus,2));
     else
       return ((e+P)/(s*T))*zetaS0 * exp(pow(zetaSScaleBeta*(pow(e,0.25)-pow(zetaSPeakEpsilon,0.25)),2) / 2.0*pow(zetaSSigmaPlus,2));
+ } else if(zetaSparam==5) {
+   return zetaS_max / (1. + (T - zetaS_T0)*(T - zetaS_T0) / (zetaS_width*zetaS_width));
  }
 }
 
